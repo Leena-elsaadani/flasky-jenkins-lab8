@@ -25,7 +25,10 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'python -m pip install -r requirements/ci.txt'
+                sh '''
+                    export PYTHONUSERBASE=/tmp/python-user
+                    python -m pip install --user -r requirements/ci.txt
+                '''
             }
         }
 
