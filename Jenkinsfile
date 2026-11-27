@@ -24,13 +24,16 @@ pipeline {
             }
         }
 
+        
         stage('Install Dependencies') {
             steps {
                 sh '''
                     python -m pip install --user -r requirements/ci.txt
+                    python -m pip install --user coverage
                 '''
             }
         }
+
 
         stage('Check Dependencies') {
             steps {
@@ -62,11 +65,25 @@ pipeline {
         }
 
 
+        
         stage('Run Tests') {
             steps {
-                sh 'python -m unittest discover -s tests -v'
+                sh '''
+                    python -m coverage run --source=app -m unittest discover -s tests -v
+
+                    python -m coverage report
+
+                    python -m coverage xml -o coverage.xml
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'coverage.xml',
+                                allowEmptyArchive: true
+                }
             }
         }
+
     }
 
     post {
