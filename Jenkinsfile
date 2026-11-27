@@ -9,6 +9,7 @@ pipeline {
     environment {
         SERVER_NAME = 'localhost'
         PYTHONUSERBASE = '/tmp/python-user'
+        SONAR_USER_HOME = '/tmp/sonar'
     }
 
     stages {
