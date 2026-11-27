@@ -40,13 +40,18 @@ pipeline {
 
         stage('Lint & Static Analysis') {
             steps {
+                
                 sh '''
+                    export XDG_CACHE_HOME=/tmp/.cache
+                    mkdir -p "$XDG_CACHE_HOME"
+
                     python -m pip install --user pylint bandit
 
                     python -m pylint app --exit-zero > pylint-report.txt || true
 
                     python -m bandit -r app -f json -o bandit-report.json || true
                 '''
+
             }
             post {
                 always {
