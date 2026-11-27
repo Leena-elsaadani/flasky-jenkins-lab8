@@ -8,6 +8,7 @@ pipeline {
 
     environment {
         SERVER_NAME = 'localhost'
+        PYTHONUSERBASE = '/tmp/python-user'
     }
 
     stages {
@@ -26,7 +27,6 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    export PYTHONUSERBASE=/tmp/python-user
                     python -m pip install --user -r requirements/ci.txt
                 '''
             }
