@@ -38,6 +38,25 @@ pipeline {
             }
         }
 
+        stage('Lint & Static Analysis') {
+            steps {
+                sh '''
+                    python -m pip install --user pylint bandit
+
+                    python -m pylint app --exit-zero > pylint-report.txt || true
+
+                    python -m bandit -r app -f json -o bandit-report.json || true
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'pylint-report.txt, bandit-report.json',
+                                    allowEmptyArchive: true
+                }
+            }
+        }
+
+
         stage('Run Tests') {
             steps {
                 sh 'python -m unittest discover -s tests -v'
