@@ -1,6 +1,14 @@
 
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'python:3.11.9'
+        }
+    }
+
+    environment {
+        SERVER_NAME = 'localhost'
+    }
 
     stages {
         stage('Checkout') {
@@ -11,25 +19,25 @@ pipeline {
 
         stage('Python Version') {
             steps {
-                bat 'python --version'
+                sh 'python --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install -r requirements/ci.txt'
+                sh 'python -m pip install -r requirements/ci.txt'
             }
         }
 
         stage('Check Dependencies') {
             steps {
-                bat 'python -m pip check'
+                sh 'python -m pip check'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'python -m unittest discover -s tests -v'
+                sh 'python -m unittest discover -s tests -v'
             }
         }
     }
