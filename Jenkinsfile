@@ -2,7 +2,7 @@
 pipeline {
     agent {
         docker {
-            image 'python:3.11.9'
+            image 'flasky-python-java:3.11.9'
         }
     }
 
